@@ -296,3 +296,15 @@ class ChatService():
             res_dict[r.user_uid] = r.username
         
         return res_dict
+    
+    # CLEARING CHAT:
+    async def clear_chat(self, conv_uid: uuid.UUID, session: AsyncSession):
+        '''
+            Deletes all messages in a conversation, but not the conversation instance
+        '''
+        statement = delete(Message).where(
+            Message.conv_uid == conv_uid
+        )
+
+        await session.exec(statement)
+        await session.commit()
