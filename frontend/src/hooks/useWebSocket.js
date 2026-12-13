@@ -1,5 +1,5 @@
 import { useRef, useEffect } from "react";
-import { markConversationReadLocally, updateLastMessage } from "./utils";
+import { markConversationReadLocally, updateLastMessage, clearChat } from "./utils";
 import { HOSTED_SOCKET_URL, LOCAL_SOCKET_URL } from "../URLs/endpoints";
 
 export function useWebSocket(userUid, setConversations, setMessages, activeConvUidRef) {
@@ -46,6 +46,8 @@ export function useWebSocket(userUid, setConversations, setMessages, activeConvU
                 markConversationReadLocally(setConversations, data.conv_uid, data.read_time, data.user_uid);
             } else if (data.req === 'delete_conv') {
                 setConversations(prev => prev.filter(conv => conv.conv_uid !== data.conv_uid))
+            } else if (data.req === 'clear_chat') {
+                clearChat(setMessages, data.conv_uid);
             }
         }
 

@@ -23,4 +23,12 @@ const updateLastMessage = (setConversations, message) => {
     ))
 }
 
-export {markConversationReadLocally, updateLastMessage};
+const clearChat = (setMessages, conv_uid) => {
+    setMessages(prev => prev.filter(
+        message => {
+            if (message.conv_uid !== conv_uid) return message;
+        }
+    ));
+}
+
+export {markConversationReadLocally, updateLastMessage, clearChat};
