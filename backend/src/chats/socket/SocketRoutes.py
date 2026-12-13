@@ -42,6 +42,11 @@ async def websocket_endpoint(websocket: WebSocket, client_id):
                         session=session
                     )
                     data['read_time'] = str(read_time)
+                elif data['req'] == 'clear_chat':
+                    await chat_service.clear_chat(
+                        conv_uid=data['conv_uid'],
+                        session=session
+                    )
                 
                 # Preparing payload for broadcasting
                 payload = {}
@@ -59,6 +64,8 @@ async def websocket_endpoint(websocket: WebSocket, client_id):
                 elif data['req'] == 'edit_msg':
                     payload = data
                 elif data['req'] == 'update_last_read':
+                    payload = data
+                elif data['req'] == 'clear_chat':
                     payload = data
                 
                 #broadcasting message to all conversation members - that are online
