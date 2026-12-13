@@ -3,7 +3,7 @@ import { MembersList } from "./ChatMetadataComponents/MembersList";
 import { OptionsMenu } from "./ChatMetadataComponents/OptionsMenu";
 import { getConvMetadata, getDisplayName, getDisplayPfpUid, getAbout } from "./utils/utilityFunctions";
 
-export function ChatMetadata({ API_URL, setSelectedWindow, setIsChatOpen, conversations, activeConvUid }) {
+export function ChatMetadata({ API_URL, setSelectedWindow, setIsChatOpen, conversations, activeConvUid, sendMessage }) {
     const currUserData = JSON.parse(localStorage.getItem('xen_user_data'));
 
     const closeChatMetadata = () => {
@@ -60,7 +60,7 @@ export function ChatMetadata({ API_URL, setSelectedWindow, setIsChatOpen, conver
 
             <div className="p-2 pt-4 flex flex-col w-full">
                 <h3 className="text-white text-xl w-full pb-2">Options:</h3>
-                <OptionsMenu API_URL={API_URL} username={username} activeConvUid={activeConvUid} setSelectedWindow={setSelectedWindow} setIsChatOpen={setIsChatOpen} />
+                <OptionsMenu API_URL={API_URL} username={username} activeConvUid={activeConvUid} setSelectedWindow={setSelectedWindow} setIsChatOpen={setIsChatOpen} sendMessage={sendMessage} />
             </div>
 
         </div>

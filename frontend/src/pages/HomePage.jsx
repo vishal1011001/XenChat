@@ -118,7 +118,7 @@ export default function HomePage() {
                 <ChatArea API_URL={API_URL} sendMessage={sendMessage} currUserUid={currUserUid} messages={messages} activeConvUid={activeConvUid} conversations={conversations} setSelectedWindow={setSelectedWindow} />
             )}
             {selectedWindow === 'chat_metadata' && (
-                <ChatMetadata API_URL={API_URL} setSelectedWindow={setSelectedWindow} setIsChatOpen={setIsChatOpen} conversations={conversations} activeConvUid={activeConvUid} />
+                <ChatMetadata API_URL={API_URL} setSelectedWindow={setSelectedWindow} setIsChatOpen={setIsChatOpen} conversations={conversations} activeConvUid={activeConvUid} sendMessage={sendMessage}/>
             )}
             {selectedWindow === 'your_profile' && (
                 <Profile API_URL={API_URL} setSelectedWindow={setSelectedWindow}/>
